@@ -1,0 +1,11 @@
+{
+  "name": "ckb-pqc-tracker",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "recompute": "node scripts/recompute.mjs",
+    "check-snapshot": "node scripts/check-snapshot.mjs"
+  }
+}

@@ -1,0 +1,52 @@
+name: Archive mainnet snapshot
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 0 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mainnet-archive
+  cancel-in-progress: false
+
+jobs:
+  archive:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - name: Read tracker source
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - name: Check calculations and original snapshot
+        run: |
+          npm test
+          node scripts/check-snapshot.mjs
+      - name: Read previous archives
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          ref: archive
+          path: archives
+      - name: Reconstruct the indexed mainnet tip
+        run: node scripts/recompute.mjs --out archives
+      - name: Publish only the block JSON and CSV
+        working-directory: archives
+        run: |
+          git add -- block-*/snapshot.json block-*/cells.csv
+          if git diff --cached --quiet
+          then
+            echo 'Block already archived'
+            exit 0
+          fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Archive CKB mainnet snapshot'
+          git push origin HEAD:archive

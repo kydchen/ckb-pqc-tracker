@@ -1,0 +1,766 @@
+{
+  "network": "ckb-mainnet",
+  "scope_zh": "直接使用官方主网 SPHINCS+ 锁的未花费 Cell 的 CKB 面值，占同一区块 CKB 流通量的比例。",
+  "block": {
+    "number": 21223068,
+    "hash": "0x95646636259a708752e18d02d8aca0735135064eced1cd29bf64e75af0119e69",
+    "time_utc_plus_8": "2026-12-10T17:38:47.851000+08:00"
+  },
+  "lock": {
+    "code_hash": "0x302d35982f865ebcbedb9a9360e40530ed32adb8e10b42fbbe70d8312ff7cedf",
+    "hash_type": "type",
+    "args_bytes": 32,
+    "current_code_cell_matches_official_deployment": true,
+    "deployment_tx": "0x4598d00df2f3dc8bc40eee38689a539c94f6cc3720b7a2a6746736daa60f500a"
+  },
+  "balances": {
+    "live_capacity_shannons": "25667532959060470",
+    "live_capacity_ckb": "256675329.5906047",
+    "circulating_supply_ckb": "50056869410.7455341",
+    "share_percent": "0.5127674435339440134891092509",
+    "live_cells": 130,
+    "distinct_live_locks": 47,
+    "nervos_dao_face_capacity_ckb": "240175142.1356033",
+    "dao_share_of_tracked_capacity_percent": "93.57157250705820461202424789"
+  },
+  "cross_checks": {
+    "individual_live_cells_queried": 130,
+    "explorer": {
+      "general_info": {
+        "verified": false,
+        "count_of_referring_cells": 0
+      },
+      "referring_cells": {
+        "count": 130,
+        "addresses": 47,
+        "capacity_ckb": "256675329.5906047",
+        "dao_capacity_ckb": "240175142.1356033",
+        "all_outpoints_and_amounts_match": true
+      },
+      "circulating_supply_ckb": "50056869410.7455341"
+    },
+    "historical_transactions_replayed": 287,
+    "first_day_utc_plus_8": "2026-01-13",
+    "latest_partial_day_utc_plus_8": "2026-12-10",
+    "published_baseline_block": 21222334,
+    "days_compared_for_capacity_addresses_cells_dao": 332,
+    "mismatched_days": [],
+    "completed_days_compared_for_circulating_supply": 331,
+    "day_end_chain_header_spot_checks": [
+      {
+        "date": "2026-01-13",
+        "closing_height": 18369448,
+        "chain_minus_explorer_ckb": "0E-8"
+      },
+      {
+        "date": "2026-02-11",
+        "closing_height": 18596178,
+        "chain_minus_explorer_ckb": "0E-8"
+      },
+      {
+        "date": "2026-04-30",
+        "closing_height": 19201750,
+        "chain_minus_explorer_ckb": "0E-8"
+      },
+      {
+        "date": "2026-06-30",
+        "closing_height": 19730959,
+        "chain_minus_explorer_ckb": "0E-8"
+      },
+      {
+        "date": "2026-09-30",
+        "closing_height": 20599978,
+        "chain_minus_explorer_ckb": "0E-8"
+      },
+      {
+        "date": "2026-11-30",
+        "closing_height": 21147033,
+        "chain_minus_explorer_ckb": "0E-8"
+      },
+      {
+        "date": "2026-12-08",
+        "closing_height": 21211089,
+        "chain_minus_explorer_ckb": "0E-8"
+      },
+      {
+        "date": "2026-12-09",
+        "closing_height": 21218316,
+        "chain_minus_explorer_ckb": "0E-8"
+      }
+    ]
+  },
+  "data_sources": {
+    "official_mainnet_deployment": "https://github.com/nervosnetwork/quantum-resistant-lock-script#mainnet",
+    "official_rpc_list": "https://docs.nervos.org/docs/getting-started/rpcs",
+    "rpc_endpoints": [
+      "https://mainnet.ckb.dev/",
+      "https://mainnet.ckbapp.dev/"
+    ],
+    "block_explorer": "https://explorer.nervos.org/block/21223068",
+    "explorer_referencing_cells": "https://explorer.nervos.org/script/0x302d35982f865ebcbedb9a9360e40530ed32adb8e10b42fbbe70d8312ff7cedf/type/referring_cells",
+    "explorer_cells_api": "https://mainnet-api.explorer.nervos.org/api/v2/scripts/referring_cells?code_hash=0x302d35982f865ebcbedb9a9360e40530ed32adb8e10b42fbbe70d8312ff7cedf&hash_type=type",
+    "explorer_catalog_api": "https://mainnet-api.explorer.nervos.org/api/v2/scripts/general_info?code_hash=0x302d35982f865ebcbedb9a9360e40530ed32adb8e10b42fbbe70d8312ff7cedf&hash_type=type",
+    "explorer_daily_supply_api": "https://mainnet-api.explorer.nervos.org/api/v1/daily_statistics/circulating_supply",
+    "explorer_market_supply_api": "https://mainnet-api.explorer.nervos.org/api/v1/market_data/circulating_supply",
+    "explorer_api_headers": {
+      "Accept": "application/vnd.api+json",
+      "Content-Type": "application/vnd.api+json"
+    },
+    "supply_definition": "https://github.com/nervosnetwork/ckb-explorer/blob/develop/app/models/market_data.rb#L111-L115",
+    "published_baseline": "https://ckb-quantum-tracker.kyd405836552.workers.dev/baseline.json",
+    "published_baseline_sha256": "bafc348b470f6f21aaa9a64ec190c752702856fce10a0ee208577ea56bdb9c9b"
+  },
+  "scope_en": "Face value of unspent CKB cells directly using the published mainnet SPHINCS+ lock, divided by circulating CKB at the same block.",
+  "cell_outputs_at_block": [
+    {
+      "tx_hash": "0x04e496ddd253a5ec56ce042199f2814c426a12736bb5cfb8d62da373077fc028",
+      "output_index": 1,
+      "capacity_shannons": "394150700000"
+    },
+    {
+      "tx_hash": "0x069edefaa124f131c8e25eb63d9c696b15f4d8bce14cf9854ec0de248c8f734a",
+      "output_index": 0,
+      "capacity_shannons": "248670000000000"
+    },
+    {
+      "tx_hash": "0x069edefaa124f131c8e25eb63d9c696b15f4d8bce14cf9854ec0de248c8f734a",
+      "output_index": 1,
+      "capacity_shannons": "14999908766"
+    },
+    {
+      "tx_hash": "0x06ee5bb5482fecc0298c9047aa1913b6827d6d08eac08ca1fd956b9fa072a86c",
+      "output_index": 1,
+      "capacity_shannons": "9999933526"
+    },
+    {
+      "tx_hash": "0x07a4a2e74845b4e32ed337144815a41d2c3b1b01b61bcb91c76b8f185e5304a2",
+      "output_index": 0,
+      "capacity_shannons": "65000000000000"
+    },
+    {
+      "tx_hash": "0x07b9966a644ca1daa55a7be37288c3cd7887e070a13f0c3e9e66fb14d03bd80e",
+      "output_index": 0,
+      "capacity_shannons": "25000000000000"
+    },
+    {
+      "tx_hash": "0x09991c07238d70b2197760f829a30d382e020ad6018a97ea97aba807f14accbe",
+      "output_index": 0,
+      "capacity_shannons": "25000000000000"
+    },
+    {
+      "tx_hash": "0x09d967c094e0b3975f6cefbdfab6e1e73770d2109be80c449c24ef53185b4d3f",
+      "output_index": 1,
+      "capacity_shannons": "14999962116"
+    },
+    {
+      "tx_hash": "0x0e7196615588ed7e7ccf64bcfa355a9cca77f91dece16a634b56be1a732dc873",
+      "output_index": 0,
+      "capacity_shannons": "150000000000000"
+    },
+    {
+      "tx_hash": "0x134182534a274a5a54d8134286e45d291266d8bbfc72d65c9d2a2dd4775c17cb",
+      "output_index": 0,
+      "capacity_shannons": "25000000000000"
+    },
+    {
+      "tx_hash": "0x14b088cc8387ee08d4faedbcc632c0b8856dcc98b83709a562e155db5c32c838",
+      "output_index": 1,
+      "capacity_shannons": "189999954574"
+    },
+    {
+      "tx_hash": "0x15adebb0471b2ea87a7f3b935b3ced05a50d1ce9a8f0beeb7cc71930f218a120",
+      "output_index": 1,
+      "capacity_shannons": "63012947401"
+    },
+    {
+      "tx_hash": "0x18cc6e5fd95caddd2680d37218e2ebde3df2a38a47f591de2695ed8144cea122",
+      "output_index": 0,
+      "capacity_shannons": "100000000000"
+    },
+    {
+      "tx_hash": "0x1d306e077ef103246ef9b8692e0631a0c61b34d768084f76fb3a80fab83b94c1",
+      "output_index": 0,
+      "capacity_shannons": "50000000000"
+    },
+    {
+      "tx_hash": "0x22eb11d85848822075204925a281d07a042efbd1245da25055ab4fa65ce305cf",
+      "output_index": 0,
+      "capacity_shannons": "20000000000"
+    },
+    {
+      "tx_hash": "0x2359a15f01d1cac4751bbc309a80e1f1242c3c90f9259e6415390d44784cc7f0",
+      "output_index": 0,
+      "capacity_shannons": "100000000000"
+    },
+    {
+      "tx_hash": "0x2654bc3809a4618b3868789f992e0b0f3c420d7f236941ae102af065dab5120c",
+      "output_index": 0,
+      "capacity_shannons": "205000000000"
+    },
+    {
+      "tx_hash": "0x2654bc3809a4618b3868789f992e0b0f3c420d7f236941ae102af065dab5120c",
+      "output_index": 1,
+      "capacity_shannons": "9999954574"
+    },
+    {
+      "tx_hash": "0x274198d4d28d33e511d484a58ae6b250a38d3ac9e9b112a52ff7251aa335c5a3",
+      "output_index": 0,
+      "capacity_shannons": "150000000000000"
+    },
+    {
+      "tx_hash": "0x274198d4d28d33e511d484a58ae6b250a38d3ac9e9b112a52ff7251aa335c5a3",
+      "output_index": 1,
+      "capacity_shannons": "26379999771673"
+    },
+    {
+      "tx_hash": "0x276bbd4f7d3f5904a330dd1dc6066a169d72fb69793919bfad99ede897aea5b8",
+      "output_index": 0,
+      "capacity_shannons": "9723830000000"
+    },
+    {
+      "tx_hash": "0x27ecd58e06bc34da97559623c2e212c363d28df3e6f7f261b86dd5f06760d3f7",
+      "output_index": 1,
+      "capacity_shannons": "99200249732"
+    },
+    {
+      "tx_hash": "0x28987942f8b3e7f48b2186ff0d185ee7b75ad5b351e4287321e2f6a4a71dddac",
+      "output_index": 0,
+      "capacity_shannons": "11258188441"
+    },
+    {
+      "tx_hash": "0x304b2cc894b982acf8e5422d799973a7e788c6b2f8d40bbdc75cbd2079368ba7",
+      "output_index": 0,
+      "capacity_shannons": "50000000000"
+    },
+    {
+      "tx_hash": "0x30d2af6bcda8a13e47a505f9fdbf461fa9235fa2333a5bdf82dcbf665f53c17b",
+      "output_index": 0,
+      "capacity_shannons": "500000000000"
+    },
+    {
+      "tx_hash": "0x312f6a7ec8b2ce9ead17760658d5add3678c93e283f4039bd07be5ccc3b8e0fa",
+      "output_index": 0,
+      "capacity_shannons": "150000000000000"
+    },
+    {
+      "tx_hash": "0x34a6ba950d7cb010f5b338b88f1cf5746b5e7bd509d08aa52c549bae97037f00",
+      "output_index": 0,
+      "capacity_shannons": "25000000000000"
+    },
+    {
+      "tx_hash": "0x3578b70dac7085f70f2b435849d78ac03d845d1176d6bd5d0ee50c28dd623823",
+      "output_index": 0,
+      "capacity_shannons": "50000000000"
+    },
+    {
+      "tx_hash": "0x36b44f1ded8ae61467ace0fabafbb4ceb5599f64ddfc51a0506fdc8ba47d4ae8",
+      "output_index": 0,
+      "capacity_shannons": "150000000000000"
+    },
+    {
+      "tx_hash": "0x394e058086263b7b9265cbf9d5a41dd44bafe6caec4cf49e5429e968e969e063",
+      "output_index": 0,
+      "capacity_shannons": "100000000000"
+    },
+    {
+      "tx_hash": "0x3a0c5da98c7f0d83718fed2211ba0d4ebc81a62b2b652a6ba0628b177be7db7f",
+      "output_index": 0,
+      "capacity_shannons": "25000000000000"
+    },
+    {
+      "tx_hash": "0x3c930d709ccc24bf5177d43278dd9dc50d1510353a6646b5e4ba8f6ec8d10130",
+      "output_index": 2,
+      "capacity_shannons": "200000000000"
+    },
+    {
+      "tx_hash": "0x3c930d709ccc24bf5177d43278dd9dc50d1510353a6646b5e4ba8f6ec8d10130",
+      "output_index": 4,
+      "capacity_shannons": "200000000000"
+    },
+    {
+      "tx_hash": "0x3d4b638280b5c185d1063731f32a9c9e8b1d984ccd9d4237fad7dc6e9da0c46d",
+      "output_index": 0,
+      "capacity_shannons": "150000000000000"
+    },
+    {
+      "tx_hash": "0x412cb967a504946b75b206d640844510f5a575af32d1b4f2d2f10a13fa0fe4ba",
+      "output_index": 0,
+      "capacity_shannons": "10074452509111"
+    },
+    {
+      "tx_hash": "0x413e36946fd3828b70a7ba1f8b36b103bbb1f3500752016b99df585e2a692c9c",
+      "output_index": 0,
+      "capacity_shannons": "25000000000000"
+    },
+    {
+      "tx_hash": "0x434f111da7b6cb61c687e8ea4f32ffcc604839d82d6cab6745ff573204b2b0cc",
+      "output_index": 1,
+      "capacity_shannons": "14012299912145"
+    },
+    {
+      "tx_hash": "0x494b2c0f49df16201d4406cd8c5175e97e83ad89efad7b17817752f5b61e2408",
+      "output_index": 1,
+      "capacity_shannons": "7399908751"
+    },
+    {
+      "tx_hash": "0x4dd24c512f42a4249dd64bfb3cf22152f5fc90c73676f0c2dd717576016af505",
+      "output_index": 1,
+      "capacity_shannons": "11298590324"
+    },
+    {
+      "tx_hash": "0x518d32c2aa1fbb6ed30a7b94a0c379c242ccbdc54d055fb910259bd84eb2a923",
+      "output_index": 0,
+      "capacity_shannons": "25000000000000"
+    },
+    {
+      "tx_hash": "0x56d8fe3bdb49a7b09a58743a159e025a00de52de7537a5461a967850b3dc0935",
+      "output_index": 0,
+      "capacity_shannons": "25000000000000"
+    },
+    {
+      "tx_hash": "0x5ec88ea6b3d8670fc1614030a0a9f51592e5ea17c237f65ec293e9a54c6d148f",
+      "output_index": 0,
+      "capacity_shannons": "25000000000000"
+    },
+    {
+      "tx_hash": "0x5ec88ea6b3d8670fc1614030a0a9f51592e5ea17c237f65ec293e9a54c6d148f",
+      "output_index": 1,
+      "capacity_shannons": "199999817620"
+    },
+    {
+      "tx_hash": "0x5fb1b8cfad7ee621be045118b70e921d9c579072194e9189c753fd99878eb1a2",
+      "output_index": 0,
+      "capacity_shannons": "25000000000000"
+    },
+    {
+      "tx_hash": "0x60a0b01432ece52d4c5356e2cc34e18e2a9727758c004072cad5c2c200c4b300",
+      "output_index": 0,
+      "capacity_shannons": "25000000000000"
+    },
+    {
+      "tx_hash": "0x61c4b9cfe4b74af1709d547161a4ac58bb0956ceedafb9f4e18a0d42129b1335",
+      "output_index": 0,
+      "capacity_shannons": "30000000000000"
+    },
+    {
+      "tx_hash": "0x61c4b9cfe4b74af1709d547161a4ac58bb0956ceedafb9f4e18a0d42129b1335",
+      "output_index": 1,
+      "capacity_shannons": "53699999574476"
+    },
+    {
+      "tx_hash": "0x64662f4a88d4c1a182ec0056525d9ab71cd5a72302ac3f7e0ac71e549a9ac7fb",
+      "output_index": 0,
+      "capacity_shannons": "15000000000000"
+    },
+    {
+      "tx_hash": "0x67282cb308e8a260e3d041c57ae122804e2619cfea92cd551d5d8522b57c0f7c",
+      "output_index": 0,
+      "capacity_shannons": "20733885000000000"
+    },
+    {
+      "tx_hash": "0x6a84feb4daddc46a8760f1ff8674bfaa3cc0e6ef327558492c4231bc411ffb42",
+      "output_index": 0,
+      "capacity_shannons": "150000000000000"
+    },
+    {
+      "tx_hash": "0x6b57bfc889d009e11cc873722940a07c30b04f862b979546be19acadcaf9aad8",
+      "output_index": 0,
+      "capacity_shannons": "457947834745"
+    },
+    {
+      "tx_hash": "0x769b08abac0b4c410d21c4f50e2ec5d760221bbe4df5bc7d521038a2cd7cffad",
+      "output_index": 0,
+      "capacity_shannons": "57149900000000"
+    },
+    {
+      "tx_hash": "0x7802ccc9435ea6247d411313e874b84b1b5d9fe130840223df32d9ce36bc0ab2",
+      "output_index": 0,
+      "capacity_shannons": "115000000000000"
+    },
+    {
+      "tx_hash": "0x7c833b4b3e6a5f2047d079928c4faf27d408cb564b0b003fc424b0ea9ff82991",
+      "output_index": 0,
+      "capacity_shannons": "51700000000"
+    },
+    {
+      "tx_hash": "0x81642b37ad18412277dc20d5aa686de8721fcec1f46f22b29309fd7efbc1ac06",
+      "output_index": 1,
+      "capacity_shannons": "14988799954589"
+    },
+    {
+      "tx_hash": "0x84104b6b04e0b7260d16b8d4c2de0fb83174f095c65f5142eb075cf1a435cb53",
+      "output_index": 0,
+      "capacity_shannons": "700000000000"
+    },
+    {
+      "tx_hash": "0x854225c242e78d25cba69d0210a06fac8464d3d1eb1012c6f2da57e32dd313c3",
+      "output_index": 0,
+      "capacity_shannons": "150000000000000"
+    },
+    {
+      "tx_hash": "0x89440c5d16a57e14171e4dfd6e7127a20baf934c6a46aa252f74d810b1056078",
+      "output_index": 0,
+      "capacity_shannons": "150000000000000"
+    },
+    {
+      "tx_hash": "0x898a5c5f69b1e9fc4667f44883c839bd602d75a6217e66c5f14e85c429cf9e2e",
+      "output_index": 1,
+      "capacity_shannons": "13399949662"
+    },
+    {
+      "tx_hash": "0x8a05ace49efe761d79b98c4e8b13476628c6c70f148645a2e9ba4ae1789565d1",
+      "output_index": 0,
+      "capacity_shannons": "380000000000"
+    },
+    {
+      "tx_hash": "0x8a05ace49efe761d79b98c4e8b13476628c6c70f148645a2e9ba4ae1789565d1",
+      "output_index": 1,
+      "capacity_shannons": "9999954508"
+    },
+    {
+      "tx_hash": "0x8b217da12e95701ade584d09965238945adc80ad9965ca8f2e75deca8bfdb20a",
+      "output_index": 0,
+      "capacity_shannons": "24100000000"
+    },
+    {
+      "tx_hash": "0x8d59c0a198ec71380393263f66d238ab9532d0e3521a2ee4e17aa90341f9bc62",
+      "output_index": 0,
+      "capacity_shannons": "150000000000000"
+    },
+    {
+      "tx_hash": "0x8d59c0a198ec71380393263f66d238ab9532d0e3521a2ee4e17aa90341f9bc62",
+      "output_index": 1,
+      "capacity_shannons": "94999726034"
+    },
+    {
+      "tx_hash": "0x9036a86e68e01a75f924dad55602a2377b006a9154a6c79d5a64fb855e9b4aa9",
+      "output_index": 1,
+      "capacity_shannons": "117943709025743"
+    },
+    {
+      "tx_hash": "0x9099ce8453a3f172f9cffefab1e08a1bfb79d1fc382ab4e2722dbf3003e158f9",
+      "output_index": 0,
+      "capacity_shannons": "14504006398537"
+    },
+    {
+      "tx_hash": "0x90f4394ab21156ebcbb5fec818e47c7e0f097b1b3cc723973cde0412d48c6fd4",
+      "output_index": 0,
+      "capacity_shannons": "25000000000000"
+    },
+    {
+      "tx_hash": "0x9335029e75aa434d5985e230e1897cf69090a588f1fe06b8779adfcbcb836282",
+      "output_index": 0,
+      "capacity_shannons": "25000000000000"
+    },
+    {
+      "tx_hash": "0x93f3b5c9ee55088ddfcc40f978d134c6149b410d6909df647880d61d2deaf469",
+      "output_index": 0,
+      "capacity_shannons": "25000000000000"
+    },
+    {
+      "tx_hash": "0x9bb742d940f8d036921e8ff8132f43febc531a13498ef3ef6c6f6027e48c7c3d",
+      "output_index": 0,
+      "capacity_shannons": "25000000000000"
+    },
+    {
+      "tx_hash": "0x9f68131bef09cb00a47e02e0cb11c4aed2844456ab415656a73bdf7584bda3d8",
+      "output_index": 1,
+      "capacity_shannons": "53083712620"
+    },
+    {
+      "tx_hash": "0x9f6fc6b0d88768e62b08544095703e46624e2232a0adafecb65154895bd38ae2",
+      "output_index": 0,
+      "capacity_shannons": "100000000000"
+    },
+    {
+      "tx_hash": "0x9f798f4d2cd6780588cbfa335e29d02b29ca99c63cb1c6e7a16e130d4a989eab",
+      "output_index": 0,
+      "capacity_shannons": "30000000000"
+    },
+    {
+      "tx_hash": "0xa309e3cb0cbace62474e82d8608dd554aac03f6b3d9130e64a633c44decbef5d",
+      "output_index": 0,
+      "capacity_shannons": "25000000000000"
+    },
+    {
+      "tx_hash": "0xa3da8be2a8d2b4ac4c2dbb7b4037ced4626f74cd4094ae406a2c1984033cbbe7",
+      "output_index": 0,
+      "capacity_shannons": "25000000000000"
+    },
+    {
+      "tx_hash": "0xa7021d51efe0c8746c89934bf7994190665ea44294b028a64efa6899576aed56",
+      "output_index": 0,
+      "capacity_shannons": "25000000000000"
+    },
+    {
+      "tx_hash": "0xa86892fa253ade0aaeb53828ffe048fb8a848ab7a90f4c84a7606fedef0d7065",
+      "output_index": 0,
+      "capacity_shannons": "51126168000000"
+    },
+    {
+      "tx_hash": "0xa8784d783b8377c51d9e0c78948dd2876af41f43b836d37874cf8f964f9d9dbc",
+      "output_index": 0,
+      "capacity_shannons": "20000000000"
+    },
+    {
+      "tx_hash": "0xac3cbc5f6a503b6a5b16955fb3686ccc7ba4bfbf37ee874567dac9e4e48a382a",
+      "output_index": 0,
+      "capacity_shannons": "11100000000000"
+    },
+    {
+      "tx_hash": "0xacbd49d4dcc1c35fa82b4d371955c2de73967d89c03db6a767bc5e8905800b5a",
+      "output_index": 0,
+      "capacity_shannons": "25000000000000"
+    },
+    {
+      "tx_hash": "0xad1d2c846cc517d80aa12741a9c622d9b18c7479c47fe78fb85779d6cb3923c0",
+      "output_index": 0,
+      "capacity_shannons": "56290975775"
+    },
+    {
+      "tx_hash": "0xadb03876c97a3d494691cf206751e9afdb88ea61b518fff512e99e2156aaec95",
+      "output_index": 0,
+      "capacity_shannons": "50000000000"
+    },
+    {
+      "tx_hash": "0xade88ea01b7ce39e1d1401da47af22944cfff0dfeb544149c5f15f1c86d8d6ee",
+      "output_index": 0,
+      "capacity_shannons": "25000000000000"
+    },
+    {
+      "tx_hash": "0xb248a11b52c9bd22fb5f3929e9ba4acfede2916f9558c2b547fca03070f2a8ab",
+      "output_index": 0,
+      "capacity_shannons": "25000000000000"
+    },
+    {
+      "tx_hash": "0xb5d614c63bb6c8120f18f54dd8cde90a0c7bc35c5ed644e0135bd18fc6987e11",
+      "output_index": 0,
+      "capacity_shannons": "25000000000000"
+    },
+    {
+      "tx_hash": "0xb5e043e02dab4fcff3b604c1ec7507e7d0bd6e0a7c30db78674af7bb0458eb0e",
+      "output_index": 0,
+      "capacity_shannons": "25000000000000"
+    },
+    {
+      "tx_hash": "0xb600e8c9c88f14a40937307f78637ab2c2c626bca59abb5c4ac511d131658cd8",
+      "output_index": 0,
+      "capacity_shannons": "191373310617833"
+    },
+    {
+      "tx_hash": "0xb724c60b6244b5032d7a03ebd9cf2ed6db60e065c7563fbcfb47200caabe6c59",
+      "output_index": 0,
+      "capacity_shannons": "20000000000000"
+    },
+    {
+      "tx_hash": "0xb724c60b6244b5032d7a03ebd9cf2ed6db60e065c7563fbcfb47200caabe6c59",
+      "output_index": 1,
+      "capacity_shannons": "64100080346347"
+    },
+    {
+      "tx_hash": "0xb83a0335fd4b4c55d97ec9eb34d55b34ad18a17b6c6d5c90851596c51131730a",
+      "output_index": 0,
+      "capacity_shannons": "25000000000000"
+    },
+    {
+      "tx_hash": "0xb857fb117d3b47a6d016e5e4cf1408ec4fdf7fa0c5b09bd46ff1c399de520901",
+      "output_index": 0,
+      "capacity_shannons": "50000000000000"
+    },
+    {
+      "tx_hash": "0xb941c2f159e36e1aeafc7b81b41a43c8e7cb97badba3fdc8457ca8274440eda9",
+      "output_index": 0,
+      "capacity_shannons": "190000000000"
+    },
+    {
+      "tx_hash": "0xb941c2f159e36e1aeafc7b81b41a43c8e7cb97badba3fdc8457ca8274440eda9",
+      "output_index": 1,
+      "capacity_shannons": "9999954574"
+    },
+    {
+      "tx_hash": "0xbb45f8fced279f781e812526a0af03f7794b5e5248459d2c522e9418897d6e6d",
+      "output_index": 0,
+      "capacity_shannons": "22881000000000"
+    },
+    {
+      "tx_hash": "0xbb45f8fced279f781e812526a0af03f7794b5e5248459d2c522e9418897d6e6d",
+      "output_index": 1,
+      "capacity_shannons": "9999954376"
+    },
+    {
+      "tx_hash": "0xbfa578cb8c0a787fe1edf072d25f4b180e8e05ad57f390234de74d4066f1c0b6",
+      "output_index": 0,
+      "capacity_shannons": "10000000000"
+    },
+    {
+      "tx_hash": "0xc0a693288c969e2d479f75535c7ccdc1fbc3313c5f91853fa222c7cfc3bb50c8",
+      "output_index": 0,
+      "capacity_shannons": "50000000000"
+    },
+    {
+      "tx_hash": "0xc18c5333e2a6b8303125be8ac203d1019cefe1a38216b855608281248646f0f9",
+      "output_index": 0,
+      "capacity_shannons": "459900000000"
+    },
+    {
+      "tx_hash": "0xc2592993d60da2afd0355052d0da0c89a1246960b3638427f4aaf81b277b498b",
+      "output_index": 0,
+      "capacity_shannons": "100000000000"
+    },
+    {
+      "tx_hash": "0xc2592993d60da2afd0355052d0da0c89a1246960b3638427f4aaf81b277b498b",
+      "output_index": 1,
+      "capacity_shannons": "19999974803"
+    },
+    {
+      "tx_hash": "0xc595865509b586596fc2dc224ec87a386e68064d4995e9884f8f6fcfa70ed26e",
+      "output_index": 0,
+      "capacity_shannons": "25000000000000"
+    },
+    {
+      "tx_hash": "0xc61ac4245d0166a6107f7d6508f09f8774e8ea6326e541cd8a83f3519a17aa39",
+      "output_index": 1,
+      "capacity_shannons": "9999899728"
+    },
+    {
+      "tx_hash": "0xc9ee1d8abf0c5e216f4799c9388143407c58f919ec8b48347eeb8bfe46682935",
+      "output_index": 0,
+      "capacity_shannons": "9999973859"
+    },
+    {
+      "tx_hash": "0xcc190d1032aecc22bd92e5ae6d85a18d0edc52fa955a6024519dee3da3dbf3c6",
+      "output_index": 0,
+      "capacity_shannons": "120000000000000"
+    },
+    {
+      "tx_hash": "0xcd8fc29d940e4f5174dea5ae4ea3775f18531894733699aaeb054c168f00a656",
+      "output_index": 0,
+      "capacity_shannons": "15007444034849"
+    },
+    {
+      "tx_hash": "0xcf18638bba697ea9374e432fc371215a4f733aa9da69cfe650960e6cae5953c2",
+      "output_index": 0,
+      "capacity_shannons": "10020854182"
+    },
+    {
+      "tx_hash": "0xd089d3c9c73f8587c9d39d27c917b461eba91375d169195668d9f17a1c6865a2",
+      "output_index": 0,
+      "capacity_shannons": "500000000000000"
+    },
+    {
+      "tx_hash": "0xd089d3c9c73f8587c9d39d27c917b461eba91375d169195668d9f17a1c6865a2",
+      "output_index": 1,
+      "capacity_shannons": "9899908788"
+    },
+    {
+      "tx_hash": "0xd2f5bbbd0a6dabb8aa2b725dca9b73965cd249b298eab113a23702424b4fcc60",
+      "output_index": 0,
+      "capacity_shannons": "25000000000000"
+    },
+    {
+      "tx_hash": "0xd4f6fa5ae95e0940d5b94a95448649d3d9f20e15be287c7f6484c5c9daad0328",
+      "output_index": 0,
+      "capacity_shannons": "25000000000000"
+    },
+    {
+      "tx_hash": "0xd4f6fa5ae95e0940d5b94a95448649d3d9f20e15be287c7f6484c5c9daad0328",
+      "output_index": 1,
+      "capacity_shannons": "581999999407375"
+    },
+    {
+      "tx_hash": "0xd534663077b1df57a4f55afbd7dfe7f9a4cb3bff11652cf2e2d62b79c7095f1a",
+      "output_index": 0,
+      "capacity_shannons": "15400000000"
+    },
+    {
+      "tx_hash": "0xd63e9ae050493eee555f76ecef389d573df675953d69549b859f5ee474e7aeaa",
+      "output_index": 0,
+      "capacity_shannons": "49999994485"
+    },
+    {
+      "tx_hash": "0xd7e7a5756d6b9d8c056e3b2d633a1a9a85054822ff77eb30738ef628e7b47510",
+      "output_index": 0,
+      "capacity_shannons": "10000000000000"
+    },
+    {
+      "tx_hash": "0xd830c92a3f8cb36912b0547f91eacdb6994c5aa2f4142f87e295bf040220d4cc",
+      "output_index": 0,
+      "capacity_shannons": "7400000000"
+    },
+    {
+      "tx_hash": "0xd830c92a3f8cb36912b0547f91eacdb6994c5aa2f4142f87e295bf040220d4cc",
+      "output_index": 1,
+      "capacity_shannons": "121992599954574"
+    },
+    {
+      "tx_hash": "0xd85a02399c702e116effc3fc5576e2ca0c7fbd7c3dbb8ae4d2ccdcd34f20022f",
+      "output_index": 0,
+      "capacity_shannons": "52169897000000"
+    },
+    {
+      "tx_hash": "0xd94a75350af1a9d8bf3edb60f6887ee08ffd151d1ec81a81a95b04fd376dfa1f",
+      "output_index": 0,
+      "capacity_shannons": "8000000000"
+    },
+    {
+      "tx_hash": "0xd94a75350af1a9d8bf3edb60f6887ee08ffd151d1ec81a81a95b04fd376dfa1f",
+      "output_index": 1,
+      "capacity_shannons": "14099865020"
+    },
+    {
+      "tx_hash": "0xdb700b9336e1eeb079060e09d12b6b937e9d79f439b737b2d39c56a3c557d2f5",
+      "output_index": 0,
+      "capacity_shannons": "150000000000000"
+    },
+    {
+      "tx_hash": "0xdd45caa9a6fb493cd2138ac5a3ad1a9fb6ca6ba0343a6415d49d0a28debb0010",
+      "output_index": 0,
+      "capacity_shannons": "100000000000000"
+    },
+    {
+      "tx_hash": "0xde754374726a32f8df601eb5bf5bf2026651b665101d6d970afb2ed19e29b08f",
+      "output_index": 1,
+      "capacity_shannons": "20099962116"
+    },
+    {
+      "tx_hash": "0xde9707fb4c3384aa42588d1a0e2ed953620246c81ba5723d35e0a498d2216f3d",
+      "output_index": 1,
+      "capacity_shannons": "7799954592"
+    },
+    {
+      "tx_hash": "0xe53ccdb00e8be6601fd0505b635d6eac004a56117bdb171f90667d52ae3f824f",
+      "output_index": 0,
+      "capacity_shannons": "20000000000000"
+    },
+    {
+      "tx_hash": "0xe6b3825b8cf5bb6e8e615c57cc6383dfda2721637d96f0ffa30d82a4a0432124",
+      "output_index": 0,
+      "capacity_shannons": "10000000000"
+    },
+    {
+      "tx_hash": "0xe6b3825b8cf5bb6e8e615c57cc6383dfda2721637d96f0ffa30d82a4a0432124",
+      "output_index": 1,
+      "capacity_shannons": "19999987526"
+    },
+    {
+      "tx_hash": "0xf7c1ada747ac4d1be00c850f62857dfc053807f0aee1b8703211a6071dee0933",
+      "output_index": 1,
+      "capacity_shannons": "215000000000"
+    },
+    {
+      "tx_hash": "0xf7fd1b397d82369444aaafeb806c4dcf64565ac3b6e7d8fb619c06626fe56738",
+      "output_index": 0,
+      "capacity_shannons": "3800000000000"
+    },
+    {
+      "tx_hash": "0xfcd67c346cb96a0462bdda29f3c007490bf52e7324a062ad39ca48935a88c49d",
+      "output_index": 0,
+      "capacity_shannons": "50000000000"
+    },
+    {
+      "tx_hash": "0xfdebbbd400b2bb2ad56757e21d21feeab4b796b5706a6c4796d3375a9a5f093c",
+      "output_index": 0,
+      "capacity_shannons": "25000000000000"
+    }
+  ]
+}

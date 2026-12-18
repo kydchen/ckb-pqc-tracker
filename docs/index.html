@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1e3189">
+<title>CKB 抗量子采用率 · CKB Quantum Tracker</title>
+<meta name="description" content="Track circulating CKB held directly under the SLH-DSA (SPHINCS+) mainnet lock. Verify the block, download the cells, and explore the history in English or Chinese.">
+<link rel="canonical" href="https://kydchen.github.io/ckb-pqc-tracker/">
+<meta property="og:url" content="https://kydchen.github.io/ckb-pqc-tracker/">
+<meta property="og:type" content="website"><meta property="og:title" content="CKB Quantum Tracker · CKB 抗量子采用率">
+<meta property="og:description" content="What share of circulating CKB uses a post-quantum lock? Live mainnet data and bilingual shareable charts.">
+<meta property="og:image" content="https://kydchen.github.io/ckb-pqc-tracker/social-cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://kydchen.github.io/ckb-pqc-tracker/social-cover.png">
+<meta name="twitter:card" content="summary_large_image"><link rel="icon" href="./mark.svg" type="image/svg+xml"><link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<a class="skip" href="#main" data-t="skip">跳至内容</a>
+<header class="topbar"><div class="wrap headwrap">
+<a class="brand" href="#main" aria-label="CKB Quantum Tracker"><img src="./mark.svg" width="34" height="34" alt=""><span>CKB <b>Quantum Tracker</b></span></a>
+<nav class="topnav" aria-label="Navigation"><a href="#address" data-lookup-text="nav">地址查询</a><a href="#history" data-t="navHistory">历史趋势</a><a href="#method" data-t="method">统计口径</a></nav>
+<div class="head-actions"><div class="langs" id="page-langs" role="group" aria-label="语言 / Language"><button type="button" data-lang="zh" lang="zh-CN">中<span class="lang-extra">文</span></button><button type="button" data-lang="en" lang="en">EN</button></div>
+<button type="button" class="button accent share-trigger" data-open-share><svg width="17" height="17" aria-hidden="true"><use href="#i-export"/></svg><span data-t="export">导出分享图</span></button></div>
+</div></header>
+<svg class="symbols" aria-hidden="true"><symbol id="i-export" viewBox="0 0 24 24"><path d="M12 14V3m-4 4 4-4 4 4M6 10H4v10h16V10h-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5M6.1 7a7 7 0 0 1 12.6 1.1L20 12M4 12l1.3 3.9A7 7 0 0 0 17.9 17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 16v5h16v-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
+<main id="main" class="wrap">
+<section class="intro"><div class="network"><i aria-hidden="true"></i><span data-t="network">Nervos CKB 主网</span></div>
+<h1 data-t="title">CKB 抗量子采用率</h1><p data-t="intro">流通中的 CKB 有多少直接使用 SLH-DSA（SPHINCS+）抗量子锁？</p></section>
+<section class="hero" aria-labelledby="ratio-label">
+<div class="hero-data"><h2 id="ratio-label" data-t="ratioLabel">占 CKB 流通总量</h2>
+<button id="verify-ratio" class="ratio-trigger" type="button" aria-haspopup="dialog" aria-controls="verification" disabled>
+  <span class="hero-number" dir="ltr"><span id="percent">—</span><span class="pc">%</span></span>
+  <span class="ratio-hint" data-proof="trigger">查看核验依据</span>
+</button>
+<div class="ratio-pair"><div><span data-t="numLabel">采用 SPHINCS+ 的 CKB</span><strong id="amount">—</strong></div><div><span data-t="denLabel">流通中的 CKB 总量</span><strong id="supply">—</strong></div></div></div>
+<figure class="units"><div id="unit-grid" class="unit-grid" role="img"></div><figcaption><span data-t="gridUnit">每一格代表流通量的 1%</span><span class="legend-active"><i aria-hidden="true"></i><span data-t="gridLegend">已采用 SPHINCS+</span></span></figcaption></figure>
+</section>
+<div class="asof-line"><div class="state-info"><span id="status" class="state" role="status" aria-live="polite">…</span><span id="observation"></span><a id="height" target="_blank" rel="noopener"></a></div><button id="refresh" type="button" class="refresh"><svg width="16" height="16" aria-hidden="true"><use href="#i-refresh"/></svg><span data-t="refresh">刷新</span></button></div>
+<section class="indicators" aria-label="CKB mainnet">
+<div><p data-t="addresses">有余额的地址</p><strong id="addresses">—</strong></div>
+<div><p data-t="liveCells">未花费的 Cell</p><strong id="cells">—</strong></div>
+<div><p data-t="daoLabel">采用金额中位于 Nervos DAO 的比例</p><strong id="dao">—</strong></div>
+</section>
+<section class="lookup-panel" id="address" aria-labelledby="lookup-title">
+  <div class="section-header"><div><h2 id="lookup-title" data-lookup-text="title">我的地址用的是抗量子锁吗？</h2>
+    <p data-lookup-text="intro">查看地址使用的锁，以及花费其中的 CKB 时需要什么签名。</p></div></div>
+  <form id="lookup-form" autocomplete="off" novalidate>
+    <label for="lookup-input" data-lookup-text="label">CKB 主网地址</label>
+    <div class="lookup-entry">
+      <input id="lookup-input" type="text" dir="ltr" spellcheck="false" autocapitalize="none" autocorrect="off" autocomplete="off" placeholder="ckb1…" aria-describedby="lookup-privacy lookup-error" required>
+      <button class="button accent" type="submit" data-lookup-text="submit">查询地址</button>
+    </div>
+    <p id="lookup-error" role="alert"></p>
+  </form>
+  <div class="lookup-tools">
+    <p id="lookup-privacy" data-lookup-text="privacy">地址只在当前浏览器解析。</p>
+    <div class="lookup-examples"><span data-lookup-text="examples">试用示例</span>
+      <button type="button" data-example="pq">SPHINCS+</button><button type="button" data-example="standard">secp256k1</button>
+    </div>
+  </div>
+  <p id="lookup-announce" class="visually-hidden" role="status"></p>
+  <div id="lookup-result" class="lookup-result" hidden>
+    <p id="lookup-example-note" data-lookup-text="demo" hidden>这是演示用地址。</p>
+    <div class="lookup-result-heading"><h3 id="lock-name"></h3><strong id="lock-status" class="lock-status"></strong></div>
+    <p id="lock-reason"></p>
+    <details id="lookup-details">
+      <summary data-lookup-text="details">锁脚本与判定依据</summary>
+      <p class="lookup-scope" data-lookup-text="scope">按地址编码的脚本标识和参数，对照已收录的主网部署判断。零余额地址也可以查询。</p>
+      <dl class="script-fields">
+        <div><dt>code_hash</dt><dd><code id="lock-code"></code></dd></div>
+        <div><dt>hash_type</dt><dd><code id="lock-type"></code></dd></div>
+        <div><dt>args</dt><dd><code id="lock-args"></code></dd></div>
+      </dl>
+      <div class="lock-references"><a id="lock-docs" target="_blank" rel="noopener noreferrer"></a>
+        <a id="lock-deployment" target="_blank" rel="noopener noreferrer" data-lookup-text="deployment" hidden>主网部署</a></div>
+    </details>
+  </div>
+</section>
+<section class="trend-panel" id="history"><div class="section-header"><div><h2 data-t="historyTitle">采用趋势</h2><p id="history-sub"></p></div><div id="ranges" class="segmented" role="group" aria-label="Time range"><button data-range="30d" data-t="days30">30 天</button><button data-range="90d" data-t="days90">90 天</button><button data-range="all" data-t="all">全部</button></div></div>
+<div class="chart-toolbar"><div class="metric-tabs" id="metrics" role="group" aria-label="Metric"><button data-metric="percent" data-t="shareMetric">流通量占比</button><button data-metric="capacity" data-t="capMetric">CKB 金额</button><button data-metric="addresses" data-t="addrMetric">地址数</button></div>
+<button class="text-button" id="trend-export"><svg width="16" height="16" aria-hidden="true"><use href="#i-export"/></svg><span data-t="shareTrend">导出趋势图</span></button></div>
+<div class="plot-wrap"><canvas id="plot" tabindex="0" role="img" data-aria="chartAlt"></canvas></div><div id="readout" class="readout"></div><p class="chart-status" id="history-status" role="status"></p>
+</section>
+<section id="method" class="methods"><div class="methods-heading"><h2 data-t="method">统计口径</h2><p data-t="methodIntro">这张图衡量的是链上锁的采用情况。</p></div>
+<div class="rules"><details open><summary data-t="whatCount">什么计入抗量子采用？</summary><p data-t="whatBody"></p><a href="https://github.com/nervosnetwork/quantum-resistant-lock-script#deployment" target="_blank" rel="noopener" data-t="deployRef">SPHINCS+ 主网部署</a></details>
+<details><summary data-t="totalQuestion">流通总量如何计算？</summary><p data-t="totalBody"></p><a href="https://github.com/nervosnetwork/ckb-explorer/blob/2f78457261b66a998f34a523a6c36ca4cb49f2fc/app/models/market_data.rb#L111-L115" target="_blank" rel="noopener" data-t="supplyRef">CKB Explorer 流通量公式</a></details>
+<details><summary data-t="updateQuestion">什么时候更新？</summary><p data-t="updateBody"></p><a href="https://docs.nervos.org/docs/getting-started/rpcs" target="_blank" rel="noopener" data-t="nodeRef">CKB 公共主网节点</a></details></div></section>
+<noscript>请启用 JavaScript 以查询公开链上数据和导出图片。 Enable JavaScript to read mainnet data and export images.</noscript>
+</main>
+<footer><div class="wrap">
+  <span>CKB Quantum Tracker</span>
+  <a href="https://github.com/kydchen/ckb-pqc-tracker" target="_blank" rel="noopener" data-t="repository">GitHub 源码与复算方法</a>
+  <a href="https://github.com/kydchen/ckb-pqc-tracker/tree/archive" target="_blank" rel="noopener" data-t="archives">区块归档</a>
+  <a href="https://github.com/nervosnetwork/quantum-resistant-lock-script" target="_blank" rel="noopener" data-t="footSource">签名方案来源</a>
+</div></footer>
+<dialog id="verification" aria-labelledby="proof-title">
+  <div class="dialog-head"><h2 id="proof-title" data-proof="title">采用率核验</h2>
+    <button type="button" class="close" id="proof-close" data-aria="close" autofocus>×</button></div>
+  <div class="proof-body">
+    <div class="proof-math">
+      <div class="proof-total"><strong id="proof-percent"></strong><span data-proof="formula">分子 ÷ 分母 × 100%</span></div>
+      <dl class="proof-inputs">
+        <div><dt data-proof="numerator">分子 · SPHINCS+ 锁定的 CKB</dt><dd id="proof-numerator"></dd></div>
+        <div><dt data-proof="denominator">分母 · 主网流通的 CKB</dt><dd id="proof-denominator"></dd></div>
+      </dl>
+      <p id="proof-precision" hidden></p>
+    </div>
+    <dl class="proof-block">
+      <div><dt data-proof="block">对应区块</dt><dd><a id="proof-block-link" target="_blank" rel="noopener noreferrer"></a> · <span id="proof-state"></span></dd></div>
+      <div><dt data-proof="time">区块时间</dt><dd><time id="proof-time"></time></dd></div>
+      <div><dt data-proof="hash">区块哈希</dt><dd><code id="proof-hash"></code></dd></div>
+    </dl>
+    <div class="proof-actions">
+      <a class="button accent" id="proof-cells" target="_blank" rel="noopener noreferrer"></a>
+      <a class="proof-download" id="proof-download" hidden data-proof="download">下载本区块 Cell 清单（CSV）</a>
+    </div>
+    <p class="proof-note" id="proof-explorer-note">若 Explorer 概览显示 0，请看「引用 Cell」的分页明细。列表随主网更新，CSV 保留此区块的清单。</p>
+    <div class="proof-replay">
+      <a href="https://github.com/kydchen/ckb-pqc-tracker#recompute-from-mainnet" target="_blank" rel="noopener" data-proof="recompute">在本地复算这个区块</a>
+      <code id="proof-command" dir="ltr"></code>
+    </div>
+    <div class="proof-sources">
+      <a href="https://github.com/nervosnetwork/quantum-resistant-lock-script#mainnet" target="_blank" rel="noopener noreferrer" data-proof="deployment">主网锁部署</a>
+      <a href="https://github.com/nervosnetwork/ckb-explorer/blob/2f78457261b66a998f34a523a6c36ca4cb49f2fc/app/models/market_data.rb#L111-L115" target="_blank" rel="noopener noreferrer" data-proof="supply">Explorer 流通量公式</a>
+      <a href="./verification/block-21223068.json" target="_blank" rel="noopener noreferrer" data-proof="record">区块 21,223,068 的交叉核验记录（JSON）</a>
+      <a href="https://github.com/kydchen/ckb-pqc-tracker/blob/archive/block-21223068/cells.csv" target="_blank" rel="noopener noreferrer" data-proof="historicalCsv">区块 21,223,068 的 130 个 Cell（CSV）</a>
+    </div>
+  </div>
+</dialog>
+<dialog id="share-dialog" aria-labelledby="share-title"><div class="dialog-head"><h2 id="share-title" data-t="export">导出分享图</h2><button class="close" id="close-share" type="button" data-aria="close">×</button></div>
+<div class="dialog-options"><div class="segmented" id="card-types" role="group" aria-label="Card type"><button data-kind="snapshot" data-t="cardCurrent">当前占比</button><button data-kind="trend" data-t="cardTrend">历史趋势</button></div>
+<div class="segmented" id="card-shapes" role="group" aria-label="Aspect ratio"><button data-shape="wide" data-t="wide">横版 16∶9</button><button data-shape="square" data-t="square">方版 1∶1</button></div>
+<div class="segmented" id="card-langs" role="group" aria-label="图片语言 / Image language"><button data-clang="zh">中文</button><button data-clang="en">EN</button></div></div>
+<div class="preview-stage"><canvas id="poster" role="img" data-aria="preview"></canvas></div>
+<div class="download-actions"><span id="download-size" class="dim"></span><button type="button" class="button ghost" id="native-share" hidden data-t="deviceShare">分享图片</button><button type="button" id="download" class="button accent"><svg width="17" height="17" aria-hidden="true"><use href="#i-download"/></svg><span data-t="download">下载 PNG</span></button></div>
+<p id="download-status" role="status"></p></dialog>
+<script type="module" src="./app.js"></script></body></html>
