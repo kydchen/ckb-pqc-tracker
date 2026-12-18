@@ -71,4 +71,8 @@ GitHub Pages serves [docs/](docs/) from `main` as static files. Run `npm test` f
 
 [Open an issue](https://github.com/kydchen/ckb-pqc-tracker/issues) with the block number, hash, time, data status, expected value and observed value. For a new lock, include its public deployment and spending rules. Keep private keys, seeds and private RPC credentials out of reports.
 
-See [third-party notices and data credits](THIRD_PARTY_NOTICES.md). The [earlier public deployment](https://ckb-quantum-tracker.kyd405836552.workers.dev/) remains available separately.
+The [earlier public deployment](https://ckb-quantum-tracker.kyd405836552.workers.dev/) remains available separately.
+
+## License
+
+The tracker's original code and documentation are available under the [MIT License](LICENSE). See [third-party notices and data credits](THIRD_PARTY_NOTICES.md) for dependency licenses and data sources.

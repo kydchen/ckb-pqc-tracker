@@ -1,5 +1,7 @@
 # Third-party notices and data credits
 
+The [project MIT License](LICENSE) covers the tracker's original code and documentation. Third-party software and data remain subject to their respective terms.
+
 [docs/vendor/bech32.js](docs/vendor/bech32.js) adapts [bitcoinjs/bech32 2.0.0](https://www.npmjs.com/package/bech32/v/2.0.0) to ECMAScript module exports. Its original notice is included in the served source and reproduced here.
 
 ```text
@@ -31,4 +33,4 @@ SOFTWARE.
 
 - [Nervos Network](https://github.com/nervosnetwork) publishes the lock deployment, mainnet RPC specifications, address format and Explorer supply calculation linked in the [methodology](README.md#definition-and-evidence). Address-specific documentation and deployment references are linked in [the registry](docs/address.js).
 - Mainnet transaction and header observations come from public CKB nodes. Historical daily supply figures in [the baseline](docs/baseline.json) come from CKB Explorer. The historical verification fixture is credited to [kydchen/ckb-slh-dsa-snapshots](https://github.com/kydchen/ckb-slh-dsa-snapshots/blob/b7ceb91401e1aaf5f896867783d7aa954e9a60b0/block-21223068.json).
-- The tracker uses system fonts. The MIT license above applies to the Bech32 dependency. No separate project-wide license has been specified.
+- The tracker uses system fonts.
